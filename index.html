@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Bilgisayar donanımı öğrenmek için eğlenceli oyunlar - Anakart, İşlemci, Sabit Disk ve daha fazlası!">
+    <title>🖥️ Bilgisayar Donanımı Oyunları</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ÜST BAR -->
+    <div class="top-bar">
+        <h1>🖥️ Donanım Oyunları</h1>
+        <button class="btn-home hidden" id="btnHome" onclick="showMenu()">
+            🏠 Ana Menü
+        </button>
+    </div>
+
+    <!-- ANA MENÜ -->
+    <section id="menu" class="game-section active">
+        <div class="menu-title">
+            <h2>🎮 Bilgisayar Donanımı Oyunları</h2>
+            <p>Oynamak istediğin oyunu seç!</p>
+        </div>
+        <div class="game-cards">
+            <div class="game-card" onclick="startGame('drag-drop')">
+                <span class="icon">🖥️</span>
+                <h3>Bilgisayarı Topla!</h3>
+                <p>Parçaları sürükleyip doğru yere yerleştir</p>
+            </div>
+            <div class="game-card" onclick="startGame('memory')">
+                <span class="icon">🃏</span>
+                <h3>Hafıza Kartları</h3>
+                <p>Eşleşen kartları bul</p>
+            </div>
+            <div class="game-card" onclick="startGame('quiz')">
+                <span class="icon">🧩</span>
+                <h3>Doğru Parçayı Seç!</h3>
+                <p>Soruları cevapla, puan topla</p>
+            </div>
+            <div class="game-card" onclick="startGame('repair')">
+                <span class="icon">🔧</span>
+                <h3>Bilgisayar Tamircisi</h3>
+                <p>Bozuk bilgisayarı tamir et</p>
+            </div>
+            <div class="game-card" onclick="startGame('label')">
+                <span class="icon">🏷️</span>
+                <h3>Parçayı Etiketle!</h3>
+                <p>Numaralı parçaları doğru etiketle</p>
+            </div>
+
+
+            <div class="game-card" onclick="startGame('whoami')">
+                <span class="icon">🎯</span>
+                <h3>Kim Bu Parça?</h3>
+                <p>İpuçlarından parçayı tahmin et</p>
+            </div>
+            <div class="game-card" onclick="startGame('race')">
+                <span class="icon">🕹️</span>
+                <h3>Donanım Yarışı</h3>
+                <p>Düşen parçaları yakala!</p>
+            </div>
+            <div class="game-card" onclick="startGame('puzzle')">
+                <span class="icon">🧩</span>
+                <h3>Puzzle: Parçayı Tamamla!</h3>
+                <p>Puzzle parçalarını birleştir</p>
+            </div>
+            <div class="game-card" onclick="startGame('matching')">
+                <span class="icon">🔗</span>
+                <h3>Eşleştir: Parça ↔ Görev</h3>
+                <p>Parçayı göreviyle eşleştir</p>
+            </div>
+            <div class="game-card" onclick="startGame('coloring')">
+                <span class="icon">🎨</span>
+                <h3>Boyama: Parçayı Boya!</h3>
+                <p>Renk bloklarını kaldırarak resmi bul</p>
+            </div>
+            <div class="game-card" onclick="startGame('truefalse')">
+                <span class="icon">✅</span>
+                <h3>Doğru mu Yanlış mı?</h3>
+                <p>Cümle doğru mu yanlış mı karar ver</p>
+            </div>
+            <div class="game-card" onclick="startGame('reveal')">
+                <span class="icon">🔍</span>
+                <h3>Gizli Parçayı Bul!</h3>
+                <p>Bulanık resmi tanı, erken bil daha çok puan al</p>
+            </div>
+            <div class="game-card" onclick="startGame('findspot')">
+                <span class="icon">🖼️</span>
+                <h3>Parçayı Bul!</h3>
+                <p>İsmi verilen parçanın resmini bul</p>
+            </div>
+            <div class="game-card" onclick="startGame('classify')">
+                <div style="display: flex; justify-content: center; margin-bottom: 5px; height: 65px;">
+                    <img src="assets/images/classify_icon.png" alt="İç Dış Parçalar"
+                        style="height: 100%; object-fit: contain; border-radius:10px;">
+                </div>
+                <h3>İç mi Dış mı?</h3>
+                <p>Parçaları iç veya dış olarak sınıflandır</p>
+            </div>
+            <div class="game-card" onclick="startGame('wordcomplete')">
+                <span class="icon">💬</span>
+                <h3>Kelime Tamamla</h3>
+                <p>Eksik harfleri tamamla, parçayı adını yaz</p>
+            </div>
+            <div class="game-card" onclick="startGame('market')">
+                <span class="icon">🛒</span>
+                <h3>Donanım Marketi</h3>
+                <p>Doğru parçaları sepete ekle!</p>
+            </div>
+            <div class="game-card" onclick="startGame('connect')">
+                <span class="icon">🔌</span>
+                <h3>Parça Nereye Gider?</h3>
+                <p>Parçaları doğru yuvaya bağla</p>
+            </div>
+            <div class="game-card" onclick="startGame('oddoneout')">
+                <span class="icon">❓</span>
+                <h3>Hangisi Farklı?</h3>
+                <p>Gruba uymayan parçayı bul</p>
+            </div>
+            <div class="game-card" onclick="startGame('infocard')">
+                <span class="icon">🪪</span>
+                <h3>Bilgi Kartı</h3>
+                <p>Parçanın bilgi kartını tamamla</p>
+            </div>
+            <div class="game-card" onclick="startGame('balloon')">
+                <span class="icon">🎈</span>
+                <h3>Balon Patlatma</h3>
+                <p>Hedef balonları patlat!</p>
+            </div>
+            <div class="game-card" onclick="startGame('wordsearch')">
+                <span class="icon">🔤</span>
+                <h3>Donanım Bulmacası</h3>
+                <p>Harf tablosunda gizli kelimeyi bul</p>
+            </div>
+            <div class="game-card" onclick="startGame('assembly')">
+                <span class="icon">🖥️</span>
+                <h3>Montaj Simülatörü</h3>
+                <p>Adım adım bilgisayarı kur</p>
+            </div>
+            <div class="game-card" onclick="startGame('magnet')">
+                <span class="icon">🧲</span>
+                <h3>Mıknatıs Çekimi</h3>
+                <p>Doğru özellikleri parçaya çek!</p>
+            </div>
+            <div class="game-card" onclick="startGame('hwmap')">
+                <span class="icon">🗺️</span>
+                <h3>Donanım Haritası</h3>
+                <p>Parçaları kasadaki doğru yere koy</p>
+            </div>
+
+            <div class="game-card" onclick="startGame('builder')">
+                <span class="icon">🏗️</span>
+                <h3>Parça İnşaatçısı</h3>
+                <p>Alt bileşenleri bularak parçayı oluştur</p>
+            </div>
+            <div class="game-card" onclick="startGame('chat')">
+                <span class="icon">💬</span>
+                <h3>Donanım Sohbeti</h3>
+                <p>Parçalar konuşuyor, yardımcıyı bul!</p>
+            </div>
+            <div class="game-card" onclick="startGame('spinwheel')">
+                <span class="icon">🎰</span>
+                <h3>Donanım Çarkı</h3>
+                <p>Çarkı çevir, soruyu cevapla!</p>
+            </div>
+            <div class="game-card" onclick="startGame('snake')">
+                <span class="icon">🐍</span>
+                <h3>Donanım Yılanı</h3>
+                <p>Doğru parçayı ye, yanlıştan kaç!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- OYUN 1: BİLGİSAYARI TOPLA -->
+    <section id="drag-drop" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🖥️</span>
+            <h2 style="color: var(--accent-blue);">Bilgisayarı Topla!</h2>
+            <p>Parçaları sürükleyip kasadaki doğru yere bırak</p>
+            <div class="score-display" id="dragScore">⭐ Yerleştirilen: 0 / 8</div>
+        </div>
+        <div class="drag-game-container" id="dragGameArea">
+            <!-- JS tarafından doldurulacak -->
+        </div>
+    </section>
+
+    <!-- OYUN 2: HAFIZA KARTLARI -->
+    <section id="memory" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🃏</span>
+            <h2 style="color: var(--accent-purple);">Hafıza Kartları</h2>
+            <p>Eşleşen kartları bul!</p>
+        </div>
+        <div class="memory-stats">
+            <div class="stat-box">🔄 Hamle: <span id="memoryMoves">0</span></div>
+            <div class="stat-box">✅ Eşleşme: <span id="memoryMatches">0</span> / 4</div>
+        </div>
+        <div class="memory-grid" id="memoryGrid">
+            <!-- JS tarafından doldurulacak -->
+        </div>
+    </section>
+
+    <!-- OYUN 3: DOĞRU PARÇAYI SEÇ -->
+    <section id="quiz" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🧩</span>
+            <h2 style="color: var(--accent-green);">Doğru Parçayı Seç!</h2>
+            <p>Açıklamayı oku, doğru parçayı bul</p>
+        </div>
+        <div class="quiz-container" id="quizContainer">
+            <!-- JS tarafından doldurulacak -->
+        </div>
+    </section>
+
+    <!-- OYUN 4: BİLGİSAYAR TAMİRCİSİ -->
+    <section id="repair" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🔧</span>
+            <h2 style="color: var(--accent-orange);">Bilgisayar Tamircisi</h2>
+            <p>Bozuk bilgisayarı tamir et!</p>
+        </div>
+        <div class="repair-container" id="repairContainer">
+            <!-- JS tarafından doldurulacak -->
+        </div>
+    </section>
+
+    <!-- OYUN 5: PARÇAYI ETİKETLE -->
+    <section id="label" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🏷️</span>
+            <h2 style="color: var(--accent-cyan, #26C6DA);">Parçayı Etiketle!</h2>
+            <p>Görseldeki parçaları doğru etiketle</p>
+        </div>
+        <div class="label-container" id="labelContainer">
+            <!-- JS tarafından doldurulacak -->
+        </div>
+    </section>
+
+
+
+
+
+    <!-- OYUN 8: KİM BU PARÇA? -->
+    <section id="whoami" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🎯</span>
+            <h2 style="color: var(--accent-amber, #FFC107);">Kim Bu Parça?</h2>
+            <p>İpuçlarını oku, parçayı tahmin et!</p>
+        </div>
+        <div class="quiz-container" id="whoamiContainer">
+            <!-- JS tarafından doldurulacak -->
+        </div>
+    </section>
+
+    <!-- OYUN 9: DONANIM YARIŞI -->
+    <section id="race" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🕹️</span>
+            <h2 style="color: var(--accent-red);">Donanım Yarışı</h2>
+            <p>Hedef parçayı yakala, yanlış olanlara dokunma!</p>
+        </div>
+        <div class="race-container" id="raceContainer">
+            <!-- JS tarafından doldurulacak -->
+        </div>
+    </section>
+
+    <!-- OYUN 10: PUZZLE -->
+    <section id="puzzle" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🧩</span>
+            <h2 style="color: var(--accent-indigo, #5C6BC0);">Puzzle: Parçayı Tamamla!</h2>
+            <p>Puzzle parçalarını doğru yere yerleştir</p>
+        </div>
+        <div class="puzzle-container" id="puzzleContainer">
+            <!-- JS tarafından doldurulacak -->
+        </div>
+    </section>
+
+    <!-- OYUN 11: EŞLEŞTİR -->
+    <section id="matching" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🔗</span>
+            <h2 style="color: var(--accent-lime, #CDDC39);">Eşleştir: Parça ↔ Görev</h2>
+            <p>Her parçayı göreviyle eşleştir</p>
+        </div>
+        <div class="matching-container" id="matchingContainer">
+            <!-- JS tarafından doldurulacak -->
+        </div>
+    </section>
+
+    <!-- OYUN: BOYAMA -->
+    <section id="coloring" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🎨</span>
+            <h2 style="color: var(--accent-pink);">Boyama: Parçayı Boya!</h2>
+            <p>Renk bloklarına tıklayarak gizli resmi ortaya çıkar!</p>
+        </div>
+        <div class="quiz-container" id="coloringContainer"></div>
+    </section>
+
+    <!-- OYUN: DOĞRU MU YANLIŞ MI -->
+    <section id="truefalse" class="game-section">
+        <div class="game-header">
+            <span class="emoji">✅</span>
+            <h2 style="color: var(--accent-green);">Doğru mu Yanlış mı?</h2>
+            <p>Cümlenin doğru olup olmadığına karar ver!</p>
+        </div>
+        <div class="quiz-container" id="truefalseContainer"></div>
+    </section>
+
+    <!-- OYUN: GİZLİ PARÇAYI BUL -->
+    <section id="reveal" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🔍</span>
+            <h2 style="color: var(--accent-cyan);">Gizli Parçayı Bul!</h2>
+            <p>Bulanık resim netleşiyor... Ne kadar erken tanırsan o kadar çok puan!</p>
+        </div>
+        <div class="quiz-container" id="revealContainer"></div>
+    </section>
+
+    <!-- OYUN: PARÇAYI BUL -->
+    <section id="findspot" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🖼️</span>
+            <h2 style="color: var(--accent-amber);">Parçayı Bul!</h2>
+            <p>İsmi verilen parçanın resmini bul ve tıkla!</p>
+        </div>
+        <div class="quiz-container" id="findspotContainer"></div>
+    </section>
+
+    <!-- OYUN: SINIFLANDIR -->
+    <section id="classify" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🖥️</span>
+            <h2 style="color: var(--accent-teal);">İç mi Dış mı?</h2>
+            <p>Her parçayı doğru kategoriye yerleştir!</p>
+        </div>
+        <div class="quiz-container" id="classifyContainer"></div>
+    </section>
+
+    <!-- OYUN: KELİME TAMAMLA -->
+    <section id="wordcomplete" class="game-section">
+        <div class="game-header">
+            <span class="emoji">💬</span>
+            <h2 style="color: var(--accent-orange);">Kelime Tamamla</h2>
+            <p>Eksik harfleri bularak parçanın adını tamamla!</p>
+        </div>
+        <div class="quiz-container" id="wordContainer"></div>
+    </section>
+
+    <!-- OYUN: DONANIM MARKETİ -->
+    <section id="market" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🛒</span>
+            <h2 style="color: var(--accent-green);">Donanım Marketi</h2>
+            <p>Görevlere göre doğru parçaları sepete ekle!</p>
+        </div>
+        <div class="quiz-container" id="marketContainer"></div>
+    </section>
+
+    <!-- OYUN: PARÇA NEREYE GİDER? -->
+    <section id="connect" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🔌</span>
+            <h2 style="color: var(--accent-blue);">Parça Nereye Gider?</h2>
+            <p>Her parçayı doğru yuvasına bağla!</p>
+        </div>
+        <div class="quiz-container" id="connectContainer"></div>
+    </section>
+
+    <!-- OYUN: HANGİSİ FARKLI? -->
+    <section id="oddoneout" class="game-section">
+        <div class="game-header">
+            <span class="emoji">❓</span>
+            <h2 style="color: var(--accent-purple);">Hangisi Farklı?</h2>
+            <p>Gruba uymayan parçayı bul!</p>
+        </div>
+        <div class="quiz-container" id="oddContainer"></div>
+    </section>
+
+    <!-- OYUN: BİLGİ KARTI -->
+    <section id="infocard" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🪪</span>
+            <h2 style="color: var(--accent-amber);">Bilgi Kartı</h2>
+            <p>Parçanın bilgi kartını doğru bilgilerle tamamla!</p>
+        </div>
+        <div class="quiz-container" id="infocardContainer"></div>
+    </section>
+
+    <!-- OYUN: BALON PATLATMA -->
+    <section id="balloon" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🎈</span>
+            <h2 style="color: var(--accent-pink);">Balon Patlatma</h2>
+            <p>Hedef balonları patlat, yanlışlara dokunma!</p>
+        </div>
+        <div class="quiz-container" id="balloonContainer"></div>
+    </section>
+
+    <!-- OYUN: DONANIM BULMACASI -->
+    <section id="wordsearch" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🔤</span>
+            <h2 style="color: var(--accent-indigo);">Donanım Bulmacası</h2>
+            <p>Harf tablosunda gizli donanım ismini bul!</p>
+        </div>
+        <div class="quiz-container" id="wordsearchContainer"></div>
+    </section>
+
+    <!-- OYUN: MONTAJ SİMÜLATÖRÜ -->
+    <section id="assembly" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🖥️</span>
+            <h2 style="color: var(--accent-cyan);">Montaj Simülatörü</h2>
+            <p>Adım adım bilgisayarı kur!</p>
+        </div>
+        <div class="quiz-container" id="assemblyContainer"></div>
+    </section>
+
+    <!-- OYUN: MIKNATIS ÇEKİMİ -->
+    <section id="magnet" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🧲</span>
+            <h2 style="color: var(--accent-red);">Mıknatıs Çekimi</h2>
+            <p>Doğru özellikleri parçaya doğru çek!</p>
+        </div>
+        <div class="quiz-container" id="magnetContainer"></div>
+    </section>
+
+    <!-- OYUN: DONANIM HARİTASI -->
+    <section id="hwmap" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🗺️</span>
+            <h2 style="color: var(--accent-teal);">Donanım Haritası</h2>
+            <p>Parçaları bilgisayar haritasındaki doğru yere yerleştir!</p>
+        </div>
+        <div class="quiz-container" id="hwmapContainer"></div>
+    </section>
+
+
+
+    <!-- OYUN: PARÇA İNŞAATÇISI -->
+    <section id="builder" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🏗️</span>
+            <h2 style="color: var(--accent-orange);">Parça İnşaatçısı</h2>
+            <p>Alt bileşenleri bularak donanım parçasını oluştur!</p>
+        </div>
+        <div class="quiz-container" id="builderContainer"></div>
+    </section>
+
+    <!-- OYUN: DONANIM SOHBETİ -->
+    <section id="chat" class="game-section">
+        <div class="game-header">
+            <span class="emoji">💬</span>
+            <h2 style="color: var(--accent-cyan);">Donanım Sohbeti</h2>
+            <p>Parçalar yardım istiyor, doğru parçayı bul!</p>
+        </div>
+        <div class="quiz-container" id="chatContainer"></div>
+    </section>
+
+    <!-- OYUN: DONANIM ÇARKI -->
+    <section id="spinwheel" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🎰</span>
+            <h2 style="color: var(--accent-amber);">Donanım Çarkı</h2>
+            <p>Çarkı çevir, gelen parça hakkında soruyu cevapla!</p>
+        </div>
+        <div class="quiz-container" id="spinContainer"></div>
+    </section>
+
+    <!-- OYUN: DONANIM YILANI -->
+    <section id="snake" class="game-section">
+        <div class="game-header">
+            <span class="emoji">🐍</span>
+            <h2 style="color: var(--accent-green);">Donanım Yılanı</h2>
+            <p>Doğru parçayı ye, yanlış olanlardan kaç!</p>
+        </div>
+        <div class="quiz-container" id="snakeContainer"></div>
+    </section>
+
+
+    <!-- KONFETİ -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <!-- JS DOSYALARI -->
+    <script src="js/main.js"></script>
+    <script src="js/drag-drop.js"></script>
+    <script src="js/memory.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/repair.js"></script>
+    <script src="js/label.js"></script>
+
+
+    <script src="js/whoami.js"></script>
+    <script src="js/race.js"></script>
+    <script src="js/puzzle.js"></script>
+    <script src="js/matching.js"></script>
+    <script src="js/coloring.js"></script>
+    <script src="js/truefalse.js"></script>
+    <script src="js/reveal.js"></script>
+    <script src="js/findspot.js"></script>
+    <script src="js/classify.js"></script>
+    <script src="js/wordcomplete.js"></script>
+    <script src="js/market.js"></script>
+    <script src="js/connect.js"></script>
+    <script src="js/oddoneout.js"></script>
+    <script src="js/infocard.js"></script>
+    <script src="js/balloon.js"></script>
+    <script src="js/wordsearch.js"></script>
+    <script src="js/assembly.js"></script>
+    <script src="js/magnet.js"></script>
+    <script src="js/hwmap.js"></script>
+
+    <script src="js/builder.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/spinwheel.js"></script>
+    <script src="js/snake.js"></script>
+
+</body>
+
+</html>
